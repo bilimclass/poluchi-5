@@ -1,0 +1,271 @@
+<html lang="ru" class="bc-logo-white bc-hide-footer bc-hide-ads bc-orbs-on" style="--bc-page: #0a0a0f; --bc-text: #ececf3; --bc-header: #12121a; --bc-card: rgba(21,21,28,0.72); --bc-card-solid: #15151c; --bc-glass: 14; --bc-card-text: #2be45e; --bc-muted: rgba(43,228,94,0.6); --bc-thead: rgba(43,228,94,0.07); --bc-stripe: rgba(43,228,94,0.045); --bc-line: rgba(43,228,94,0.14); --bc-none-bg: rgba(43,228,94,0.1); --bc-none-text: rgba(43,228,94,0.55); --bc-sb: #12121a; --bc-sb-text: #e5e7f0; --bc-sb-line: rgba(229,231,240,0.15); --bc-accent: #34d399; --bc-accent-soft: rgba(52,211,153,0.15); --bc-footer: #0d0d14; --bc-footer-text: #ececf3; --bc-tab-bg: rgba(0,0,0,1); --bc-tab-text: #ececf3; --bc-tab-active-bg: #27ae60; --bc-tab-active-text: #ffffff; --bc-top-bg: #123524; --bc-top-text: #6ee7a1; --bc-good-bg: #1f3a12; --bc-good-text: #b6f07a; --bc-mid-bg: #3d3210; --bc-mid-text: #ffd75e; --bc-low-bg: #3f1418; --bc-low-text: #ff8a8a; --bc-orb1: #27ae60; --bc-orb2: #000000; --bc-orb3: #29db8e; --bc-orb4: #000000; --bc-orb-blur: 160; --bc-orb-speed: 8; --bc-orb-op: 1;"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BilimClass - BilimLand</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bc-page);
+      color: var(--bc-text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    #bc-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--bc-orb-op);
+    }
+
+    #bc-orbs i {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(calc(var(--bc-orb-blur) * 1px));
+      animation: bc-float calc(var(--bc-orb-speed) * 2.5s) ease-in-out infinite alternate;
+    }
+
+    #bc-orbs i:nth-child(1) {
+      width: 360px;
+      height: 360px;
+      top: -80px;
+      left: -60px;
+      background: var(--bc-orb1);
+    }
+
+    #bc-orbs i:nth-child(2) {
+      width: 420px;
+      height: 420px;
+      bottom: -120px;
+      right: -80px;
+      background: var(--bc-orb2);
+      animation-delay: -3s;
+    }
+
+    #bc-orbs i:nth-child(3) {
+      width: 320px;
+      height: 320px;
+      top: 35%;
+      right: 10%;
+      background: var(--bc-orb3);
+      animation-delay: -6s;
+    }
+
+    #bc-orbs i:nth-child(4) {
+      width: 380px;
+      height: 380px;
+      bottom: 10%;
+      left: 15%;
+      background: var(--bc-orb4);
+      animation-delay: -9s;
+    }
+
+    @keyframes bc-float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.08); }
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spa-app-container-wrapper {
+      width: 100%;
+    }
+
+    .spa-app-container-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .v-lp-head__wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bc-header);
+      border-bottom: 1px solid var(--bc-line);
+      border-radius: 14px;
+      padding: 14px 22px;
+      margin-top: 24px;
+      backdrop-filter: blur(calc(var(--bc-glass) * 1px));
+    }
+
+    .v-logotype__head-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .v-logotype__head-logo svg {
+      height: 32px;
+      width: auto;
+      display: block;
+    }
+
+    .freedom-hero {
+      margin-top: 56px;
+      padding: 40px 36px;
+      background: var(--bc-card);
+      border: 1px solid var(--bc-line);
+      border-radius: 20px;
+      backdrop-filter: blur(calc(var(--bc-glass) * 1px));
+    }
+
+    .v-lp-banner__title {
+      font-size: clamp(34px, 5.5vw, 58px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--bc-text);
+      margin-bottom: 20px;
+    }
+
+    .v-lp-banner__title span {
+      color: var(--bc-card-text);
+    }
+
+    .v-lp-banner__desc {
+      font-size: clamp(15px, 2vw, 19px);
+      color: var(--bc-muted);
+      line-height: 1.45;
+    }
+
+    .v-lp-banner__desc span {
+      color: var(--bc-accent);
+      font-weight: 700;
+    }
+
+    .v-lp-congrats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 32px;
+      min-height: 104px;
+      padding: 20px;
+      background: var(--bc-card-solid);
+      border: 1px solid var(--bc-line);
+      border-radius: 18px;
+    }
+
+    .cta-claim-btn {
+      display: inline-block;
+      padding: 18px 48px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #35a862, #8fd14f);
+      color: #fff;
+      font: 700 22px system-ui, sans-serif;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(53, 168, 98, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .cta-claim-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(53, 168, 98, 0.42);
+      filter: brightness(1.04);
+    }
+
+    .cta-claim-btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .spa-app-container-inner {
+        padding: 0 14px;
+      }
+
+      .freedom-hero {
+        margin-top: 28px;
+        padding: 26px 20px;
+      }
+
+      .cta-claim-btn {
+        width: 100%;
+        text-align: center;
+        padding: 16px 24px;
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body id="fullscreen-container" class="ctg-modal__vs-select platform-fix-device v-tour__wrapper">
+  <div id="bc-orbs"><i></i><i></i><i></i><i></i></div>
+
+  <noscript>
+    <div style="text-align: center; padding: 24px;">
+      <strong>
+        Платформа дұрыс жұмыс істеуі үшін құрылғыңыз бен браузеріңіздің баптауларында JavaScript-ті іске қосыңыз.<br><br>
+        Для корректной работы платформы, пожалуйста, активируйте JavaScript в настройках вашего устройства и браузера.
+      </strong>
+    </div>
+  </noscript>
+
+  <div id="app" data-v-app="">
+    <div data-v-230b3687="" id="student_vfreedomlandingpage" class="spa-app-container-wrapper spa-app-container--thm-regular spa-app-container-wrapper--document">
+      <div data-v-230b3687="" class="spa-app-container-inner spa-app-container-inner--max-width">
+        <div data-v-86f335b6="" data-v-230b3687="" class="flex flex-col items-center w-full">
+          <div data-v-86f335b6="" class="flex justify-center items-center w-full v-lp-head__wrapper">
+            <div data-v-e465f593="" data-v-86f335b6="" class="v-logotype mr-auto">
+              <a data-v-e465f593="" href="#" class="v-logotype__head-logo" aria-label="BilimClass">
+                <svg width="163" height="32" viewBox="0 0 163 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_3113_47258)">
+                    <path d="M20.2207 3.01758V7.2793L24.2705 10.2969V25.0352L4.0498 32.0039L0 29.6152V5.44922L16.1719 0L20.2207 3.01758ZM15.4258 1.45215L0.896484 6.34668V28.3477L19.3252 21.9707V7.58203L15.8691 8.74609V1.30176L15.4258 1.45215ZM12.4121 9.91113L7.32617 11.624V17.9814L12.4121 16.2695V13.2021L15.8672 12.0371V12.9854L15.8691 15.1055V19.3271L3.86816 23.3691V8.58691L5.88867 7.90039L12.4121 5.67871V9.91113Z" fill="white"></path>
+                    <path d="M43.8209 22.2754C44.479 22.2754 45.0128 22.08 45.4222 21.6884C45.8309 21.2972 46.0358 20.7904 46.0358 20.1673C46.0358 19.5628 45.8309 19.0648 45.4222 18.6732C45.0128 18.282 44.479 18.0862 43.8209 18.0862H40.2454V22.2754H43.8209ZM45.6891 12.7497C45.6891 12.4471 45.6395 12.1755 45.5422 11.9356C45.4441 11.6953 45.3063 11.4864 45.1284 11.3085C44.9504 11.1309 44.7324 10.9927 44.4747 10.895C44.2165 10.7973 43.9274 10.7481 43.6077 10.7481H40.2454V14.724H43.6077C44.2479 14.724 44.755 14.5417 45.1284 14.1771C45.5021 13.8125 45.6891 13.3363 45.6891 12.7497ZM47.5033 16.1382C48.3211 16.5652 48.9577 17.1656 49.4112 17.9393C49.8651 18.7133 50.0919 19.5986 50.0919 20.5943C50.0919 22.0887 49.5181 23.3608 48.3707 24.4101C47.2233 25.4597 45.8401 25.9844 44.2213 25.9844H36.2695V7.30564H44.008C45.6089 7.30564 46.9429 7.76393 48.0105 8.68014C49.078 9.59636 49.6114 10.739 49.6114 12.1091C49.6114 12.9094 49.4247 13.6659 49.051 14.3769C48.6773 15.0886 48.1614 15.6756 47.5033 16.1382Z" fill="white"></path>
+                    <path d="M51.6387 11.5754H55.5343V25.9844H51.6387V11.5754ZM51.6387 6.02519H55.5343V9.65433H51.6387V6.02519Z" fill="white"></path>
+                    <path d="M57.8027 6.37192H61.6984V25.9844H57.8027V6.37192Z" fill="white"></path>
+                    <path d="M63.9668 11.5754H67.8625V25.9844H63.9668V11.5754ZM63.9668 6.02519H67.8625V9.65433H63.9668V6.02519Z" fill="white"></path>
+                    <path d="M86.5149 11.2283C88.0093 11.2283 89.2322 11.762 90.1837 12.8292C91.1353 13.8967 91.6115 15.2668 91.6115 16.9389V25.9844H87.7158V17.5791C87.7158 15.6223 86.9859 14.6438 85.5276 14.6438C84.9577 14.6438 84.464 14.7819 84.0462 15.0576C83.6284 15.3336 83.3127 15.7379 83.099 16.2717C82.8857 16.8054 82.7789 17.4456 82.7789 18.1931V25.9844H78.9634V17.5791C78.9634 15.6223 78.2605 14.6438 76.8554 14.6438C75.9654 14.6438 75.2716 14.9555 74.7739 15.5778C74.2755 16.2006 74.0265 17.0719 74.0265 18.1931V25.9844H70.1309V11.5754H72.8529L73.5733 13.363C74.1067 12.7049 74.7513 12.185 75.5079 11.8021C76.2636 11.4197 77.0596 11.2283 77.8959 11.2283C78.803 11.2283 79.6212 11.4332 80.3507 11.8422C81.0799 12.2517 81.649 12.8204 82.0585 13.5496C82.236 13.301 82.4231 13.0738 82.6188 12.8693C82.8143 12.6651 83.0283 12.4785 83.2594 12.3089C83.4902 12.1401 83.7305 11.9888 83.9799 11.8554C84.2285 11.7219 84.491 11.6107 84.767 11.5218C85.0426 11.4332 85.3274 11.3617 85.6209 11.3085C85.9144 11.2553 86.2123 11.2283 86.5149 11.2283Z" fill="white"></path>
+                    <path d="M156.289 26.0078C155.097 26.0078 154.043 25.7945 153.127 25.3676C152.211 24.9403 151.499 24.3358 150.993 23.5527C150.485 22.7702 150.232 21.8715 150.232 20.858H154.021C154.039 21.2845 154.15 21.6447 154.355 21.9382C154.559 22.2321 154.839 22.4454 155.195 22.5788C155.551 22.7123 155.96 22.779 156.423 22.779C156.797 22.779 157.134 22.7258 157.436 22.6193C157.739 22.5121 157.988 22.348 158.184 22.1253C158.379 21.9029 158.478 21.6407 158.478 21.3378C158.478 20.8937 158.246 20.5641 157.783 20.3508C157.321 20.1372 156.627 19.9505 155.702 19.7904C155.115 19.7015 154.63 19.6129 154.248 19.5236C153.866 19.435 153.411 19.2789 152.887 19.0565C152.362 18.8345 151.944 18.5807 151.633 18.296C151.321 18.0116 151.05 17.6204 150.819 17.122C150.588 16.6243 150.472 16.0461 150.472 15.3876C150.472 14.0361 151.006 12.9325 152.073 12.0786C153.14 11.2251 154.542 10.7978 156.276 10.7978C158.011 10.7978 159.407 11.2382 160.465 12.1191C161.523 12.9992 162.053 14.1601 162.053 15.6009H158.344C158.344 14.463 157.623 13.8932 156.183 13.8932C155.578 13.8932 155.106 14.0179 154.768 14.2669C154.43 14.5163 154.262 14.8539 154.262 15.2812C154.262 15.4587 154.31 15.6235 154.408 15.7745C154.506 15.9258 154.621 16.0461 154.755 16.1347C154.889 16.224 155.097 16.3082 155.382 16.3881C155.666 16.4683 155.907 16.5263 156.102 16.5616C156.298 16.5973 156.592 16.6506 156.983 16.7217C157.321 16.7931 157.561 16.842 157.704 16.8686C157.846 16.8952 158.086 16.9444 158.424 17.0152C158.762 17.0866 159.015 17.1533 159.185 17.2153C159.353 17.278 159.585 17.3623 159.878 17.4691C160.172 17.5755 160.394 17.6867 160.546 17.8027C160.696 17.9186 160.883 18.0557 161.106 18.2161C161.328 18.3762 161.501 18.5545 161.626 18.7499C161.751 18.9457 161.875 19.159 162 19.3901C162.124 19.6216 162.209 19.8881 162.253 20.1908C162.297 20.4934 162.32 20.8135 162.32 21.1515C162.32 22.6281 161.768 23.8064 160.666 24.6865C159.562 25.5674 158.104 26.0078 156.289 26.0078Z" fill="white"></path>
+                    <path d="M143.749 26.0117C142.557 26.0117 141.503 25.7984 140.587 25.3715C139.67 24.9442 138.959 24.3397 138.452 23.5566C137.945 22.7741 137.691 21.8754 137.691 20.8619H141.481C141.498 21.2884 141.609 21.6487 141.814 21.9422C142.018 22.236 142.299 22.4493 142.655 22.5827C143.01 22.7162 143.419 22.7829 143.883 22.7829C144.256 22.7829 144.593 22.7297 144.896 22.6232C145.198 22.516 145.447 22.352 145.643 22.1292C145.839 21.9068 145.937 21.6446 145.937 21.3417C145.937 20.8976 145.705 20.568 145.243 20.3547C144.78 20.1411 144.086 19.9544 143.162 19.7943C142.575 19.7054 142.09 19.6168 141.707 19.5275C141.325 19.4389 140.871 19.2828 140.347 19.0604C139.822 18.8384 139.404 18.5846 139.092 18.2999C138.781 18.0155 138.51 17.6243 138.279 17.1259C138.047 16.6282 137.932 16.05 137.932 15.3915C137.932 14.04 138.465 12.9364 139.533 12.0825C140.6 11.229 142.001 10.8017 143.735 10.8017C145.47 10.8017 146.866 11.2421 147.925 12.123C148.983 13.0031 149.513 14.164 149.513 15.6048H145.804C145.804 14.4669 145.083 13.8971 143.642 13.8971C143.037 13.8971 142.566 14.0218 142.228 14.2708C141.89 14.5202 141.721 14.8578 141.721 15.2851C141.721 15.4626 141.77 15.6274 141.867 15.7784C141.965 15.9297 142.081 16.05 142.215 16.1386C142.348 16.2279 142.557 16.3121 142.841 16.392C143.126 16.4722 143.366 16.5302 143.562 16.5655C143.757 16.6013 144.051 16.6545 144.443 16.7256C144.78 16.797 145.02 16.8459 145.163 16.8725C145.305 16.8991 145.545 16.9483 145.883 17.0191C146.221 17.0905 146.475 17.1573 146.644 17.2192C146.813 17.2819 147.044 17.3662 147.338 17.473C147.631 17.5795 147.854 17.6907 148.005 17.8066C148.156 17.9225 148.343 18.0596 148.565 18.22C148.787 18.3801 148.961 18.5584 149.086 18.7538C149.21 18.9496 149.335 19.1629 149.459 19.394C149.583 19.6255 149.668 19.8921 149.712 20.1947C149.757 20.4973 149.779 20.8174 149.779 21.1554C149.779 22.632 149.228 23.8103 148.125 24.6904C147.022 25.5713 145.564 26.0117 143.749 26.0117Z" fill="white"></path>
+                    <path d="M125.805 21.2047C126.542 21.9517 127.477 22.3254 128.607 22.3254C129.736 22.3254 130.674 21.9517 131.422 21.2047C132.169 20.4576 132.543 19.5148 132.543 18.3762C132.543 17.2379 132.169 16.2947 131.422 15.5473C130.674 14.8006 129.741 14.4269 128.62 14.4269C127.873 14.4269 127.201 14.6001 126.605 14.9472C126.009 15.2943 125.542 15.7657 125.204 16.3615C124.866 16.9579 124.697 17.6288 124.697 18.3762C124.697 19.5148 125.067 20.4576 125.805 21.2047ZM133.45 11.1715H136.358V25.5805H133.29L132.97 24.3001C131.653 25.4383 130.096 26.0078 128.3 26.0078C126.129 26.0078 124.328 25.283 122.896 23.833C121.464 22.383 120.748 20.5641 120.748 18.3762C120.748 16.2061 121.464 14.4003 122.896 12.9595C124.328 11.5186 126.129 10.7978 128.3 10.7978C130.132 10.7978 131.706 11.3848 133.023 12.5591L133.45 11.1715Z" fill="white"></path>
+                    <path d="M115.518 5.99656H119.414V25.6094H115.518V5.99656Z" fill="white"></path>
+                    <path d="M105.244 26.0117C103.447 26.0117 101.811 25.5895 100.334 24.744C98.8576 23.8996 97.7015 22.734 96.8655 21.2487C96.0291 19.7634 95.6113 18.1132 95.6113 16.2986C95.6113 13.5237 96.5319 11.202 98.3731 9.33422C100.214 7.46642 102.504 6.53234 105.244 6.53234C107.521 6.53234 109.487 7.2174 111.141 8.58717C112.796 9.95694 113.845 11.754 114.29 13.9773H110.234C109.985 13.2481 109.62 12.6123 109.14 12.0694C108.66 11.5269 108.086 11.1091 107.419 10.8152C106.752 10.5217 106.027 10.3748 105.244 10.3748C103.661 10.3748 102.34 10.9399 101.281 12.0694C100.223 13.1993 99.694 14.604 99.694 16.2855C99.694 17.9666 100.223 19.3674 101.281 20.4882C102.34 21.6089 103.661 22.1689 105.244 22.1689C106.472 22.1689 107.53 21.8222 108.42 21.1287C109.309 20.4349 109.923 19.4921 110.261 18.2999H114.344C113.917 20.6125 112.871 22.4759 111.208 23.8905C109.545 25.3044 107.557 26.0117 105.244 26.0117Z" fill="white"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_3113_47258">
+                      <rect width="162.321" height="32.0039" fill="white"></rect>
+                    </clipPath>
+                  </defs>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div data-v-86f335b6="" class="freedom-hero">
+            <div data-v-86f335b6="" class="freedom-hero__text">
+              <div data-v-86f335b6="" class="v-lp-banner__title mb-24">
+                <span>Получить 10 баллов</span><br> - просто так!
+              </div>
+              <div data-v-86f335b6="" class="v-lp-banner__desc">
+                Получите хорошую оценку - просто отсканировав <span>QR</span>
+              </div>
+            </div>
+            <div data-v-86f335b6="" class="v-lp-banner__pic freedom-hero__visual"></div>
+          </div>
+
+          <div data-v-86f335b6="" class="v-lp-congrats flex items-center justify-center">
+            <!-- Замени href на свою ссылку перед публикацией -->
+            <a id="claim-btn" href="https://babka67.net" class="cta-claim-btn">Получить</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body></html>
